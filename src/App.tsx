@@ -6,7 +6,7 @@ import {
   Outlet,
   useLocation,
 } from "react-router-dom";
-import { BottomNav } from "./components/BottomNav";
+import { TopNav, BottomNav } from "./components/BottomNav";
 import { Home } from "./pages/Home";
 import { Search } from "./pages/Search";
 import { Saved } from "./pages/Saved";
@@ -24,20 +24,20 @@ function ScrollTop() {
 
 function TabLayout() {
   return (
-    <>
+    <div className="min-h-screen">
+      <TopNav />
       <Outlet />
       <BottomNav />
-    </>
+    </div>
   );
 }
 
 export default function App() {
   return (
     <HashRouter>
-      <div className="aurora" />
       <div
         id="scroll-area"
-        className="no-scrollbar mx-auto h-screen max-w-md overflow-y-auto"
+        className="no-scrollbar h-screen overflow-y-auto"
       >
         <ScrollTop />
         <Routes>

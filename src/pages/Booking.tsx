@@ -36,15 +36,15 @@ export function Booking() {
   if (done) {
     return (
       <div className="animate-fade-up flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <div className="animate-pop glass-strong mb-6 flex h-24 w-24 items-center justify-center rounded-full text-teal">
-          <CheckIcon className="h-12 w-12" />
+        <div className="animate-pop mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-white/15 text-white">
+          <CheckIcon className="h-10 w-10" />
         </div>
-        <h1 className="text-2xl font-bold">Request sent!</h1>
-        <p className="mt-2 max-w-xs text-sm text-white/70">
+        <h1 className="text-2xl font-semibold tracking-tight">Request sent</h1>
+        <p className="mt-2 max-w-xs text-sm text-white/65">
           {creator.name} has received your {eventType.toLowerCase()} request for{" "}
-          <span className="font-semibold text-white">{date}</span>. You'll get a confirmation shortly.
+          <span className="font-medium text-white">{date}</span>. You'll get a confirmation shortly.
         </p>
-        <div className="glass mt-6 w-full max-w-sm space-y-3 rounded-3xl p-5 text-left">
+        <div className="mt-6 w-full max-w-sm space-y-3 rounded-3xl border border-white/10 p-5 text-left">
           <Row label="Creator" value={creator.name} />
           <Row label="Event" value={eventType} />
           <Row label="Date" value={date} />
@@ -55,7 +55,7 @@ export function Booking() {
         </div>
         <button
           onClick={() => navigate("/profile")}
-          className="active-press mt-6 w-full max-w-sm rounded-full bg-white py-3.5 text-sm font-bold text-ink"
+          className="active-press mt-6 w-full max-w-sm rounded-full bg-white py-3.5 text-sm font-semibold text-ink"
         >
           View my bookings
         </button>
@@ -66,47 +66,59 @@ export function Booking() {
     );
   }
 
+  const cta = (
+    <button
+      disabled={!canNext}
+      onClick={() => (step === 3 ? setDone(true) : setStep((s) => s + 1))}
+      className={`active-press w-full rounded-full py-4 text-sm font-semibold transition-all ${
+        canNext ? "bg-white text-ink" : "cursor-not-allowed bg-white/10 text-white/40"
+      }`}
+    >
+      {step === 3 ? "Confirm request" : "Continue"}
+    </button>
+  );
+
   return (
-    <div className="animate-fade-up min-h-screen px-4 pb-32 pt-3">
+    <div className="animate-fade-up mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-4 md:px-8 md:pb-16 md:pt-10">
       {/* Header */}
       <div className="flex items-center gap-3">
         <button
           onClick={() => (step === 0 ? navigate(-1) : setStep((s) => s - 1))}
-          className="active-press glass flex h-10 w-10 items-center justify-center rounded-full"
+          className="active-press flex h-10 w-10 items-center justify-center rounded-full border border-white/12"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
         <div>
-          <p className="text-2xs text-white/50">Booking</p>
-          <h1 className="text-lg font-bold leading-tight">{creator.name}</h1>
+          <p className="text-2xs uppercase tracking-widest2 text-white/40">Booking</p>
+          <h1 className="text-lg font-semibold leading-tight">{creator.name}</h1>
         </div>
       </div>
 
       {/* Progress */}
-      <div className="mt-4 flex gap-1.5">
+      <div className="mt-5 flex gap-1.5">
         {steps.map((s, i) => (
           <div key={s} className="flex-1">
-            <div className={`h-1 rounded-full transition-all ${i <= step ? "bg-accent" : "bg-white/15"}`} />
-            <p className={`mt-1 text-2xs ${i === step ? "text-white" : "text-white/40"}`}>{s}</p>
+            <div className={`h-1 rounded-full transition-all ${i <= step ? "bg-white" : "bg-white/12"}`} />
+            <p className={`mt-1 text-2xs ${i === step ? "text-white" : "text-white/35"}`}>{s}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-8">
         {step === 0 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-bold">What's the occasion?</h2>
-            <div className="grid grid-cols-2 gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">What's the occasion?</h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {EVENT_TYPES.map((e) => (
                 <button
                   key={e.id}
                   onClick={() => setEventType(e.label)}
-                  className={`active-press flex flex-col items-start gap-2 rounded-3xl p-4 text-left transition-all ${
-                    eventType === e.label ? "bg-white text-ink" : "glass"
+                  className={`active-press flex flex-col items-start gap-2 rounded-3xl border p-4 text-left transition-all ${
+                    eventType === e.label ? "border-white bg-white text-ink" : "border-white/10 hover:border-white/25"
                   }`}
                 >
                   <span className="text-2xl">{e.icon}</span>
-                  <span className="text-sm font-semibold">{e.label}</span>
+                  <span className="text-sm font-medium">{e.label}</span>
                 </button>
               ))}
             </div>
@@ -115,25 +127,25 @@ export function Booking() {
 
         {step === 1 && (
           <div className="space-y-5">
-            <h2 className="text-xl font-bold">When & where?</h2>
+            <h2 className="text-xl font-semibold tracking-tight">When & where?</h2>
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/45">Date</label>
+              <label className="text-xs font-medium uppercase tracking-widest2 text-white/40">Date</label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="glass w-full rounded-2xl px-4 py-3.5 text-sm outline-none [color-scheme:dark]"
+                className="w-full rounded-2xl border border-white/12 bg-transparent px-4 py-3.5 text-sm outline-none [color-scheme:dark]"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/45">Location</label>
-              <div className="glass flex items-center gap-2 rounded-2xl px-4 py-3.5">
-                <PinIcon className="h-5 w-5 text-white/50" />
+              <label className="text-xs font-medium uppercase tracking-widest2 text-white/40">Location</label>
+              <div className="flex items-center gap-2 rounded-2xl border border-white/12 px-4 py-3.5">
+                <PinIcon className="h-5 w-5 text-white/45" />
                 <input
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Venue or address"
-                  className="w-full bg-transparent text-sm outline-none placeholder:text-white/40"
+                  className="w-full bg-transparent text-sm outline-none placeholder:text-white/35"
                 />
               </div>
             </div>
@@ -142,19 +154,19 @@ export function Booking() {
 
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-bold">Choose a package</h2>
+            <h2 className="text-xl font-semibold tracking-tight">Choose a package</h2>
             <div className="space-y-3">
               {creator.packages.map((p) => (
                 <button
                   key={p.id}
                   onClick={() => setPkg(p)}
-                  className={`active-press block w-full rounded-3xl p-4 text-left transition-all ${
-                    pkg?.id === p.id ? "bg-white text-ink" : "glass"
+                  className={`active-press block w-full rounded-3xl border p-4 text-left transition-all ${
+                    pkg?.id === p.id ? "border-white bg-white text-ink" : "border-white/10 hover:border-white/25"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-base font-bold">{p.name}</span>
-                    <span className="text-lg font-bold">${p.price.toLocaleString()}</span>
+                    <span className="text-base font-semibold">{p.name}</span>
+                    <span className="text-lg font-semibold">${p.price.toLocaleString()}</span>
                   </div>
                   <p className={`text-xs ${pkg?.id === p.id ? "text-ink/60" : "text-white/50"}`}>{p.duration}</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -162,7 +174,7 @@ export function Booking() {
                       <li
                         key={inc}
                         className={`rounded-full px-2.5 py-1 text-2xs ${
-                          pkg?.id === p.id ? "bg-ink/10 text-ink/80" : "bg-white/10 text-white/70"
+                          pkg?.id === p.id ? "bg-ink/10 text-ink/80" : "border border-white/12 text-white/65"
                         }`}
                       >
                         {inc}
@@ -177,22 +189,22 @@ export function Booking() {
 
         {step === 3 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-bold">Review request</h2>
-            <div className="glass flex items-center gap-3 rounded-3xl p-4">
+            <h2 className="text-xl font-semibold tracking-tight">Review request</h2>
+            <div className="flex items-center gap-3 rounded-3xl border border-white/10 p-4">
               <img src={creator.avatar} alt="" className="h-14 w-14 rounded-2xl object-cover" />
               <div className="flex-1">
-                <p className="font-semibold">{creator.name}</p>
-                <p className="flex items-center gap-1 text-xs text-white/60">
+                <p className="font-medium">{creator.name}</p>
+                <p className="flex items-center gap-1 text-xs text-white/55">
                   <StarIcon className="h-3.5 w-3.5 text-amber-300" /> {creator.rating} · {creator.role}
                 </p>
               </div>
               {creator.supports4K && (
-                <span className="glass flex items-center gap-1 rounded-full px-2.5 py-1 text-2xs text-teal">
+                <span className="flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-2xs">
                   <VideoIcon className="h-3 w-3" /> 4K
                 </span>
               )}
             </div>
-            <div className="glass space-y-3 rounded-3xl p-5">
+            <div className="space-y-3 rounded-3xl border border-white/10 p-5">
               <Row label="Event" value={eventType} />
               <Row label="Date" value={date} />
               <Row label="Location" value={location} />
@@ -208,19 +220,12 @@ export function Booking() {
         )}
       </div>
 
-      {/* Footer CTA */}
-      <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 px-4 pb-4">
-        <button
-          disabled={!canNext}
-          onClick={() => (step === 3 ? setDone(true) : setStep((s) => s + 1))}
-          className={`active-press w-full rounded-full py-4 text-sm font-bold shadow-lg transition-all ${
-            canNext
-              ? "bg-gradient-to-r from-accent to-teal text-white"
-              : "cursor-not-allowed bg-white/10 text-white/40"
-          }`}
-        >
-          {step === 3 ? "Confirm request" : "Continue"}
-        </button>
+      {/* Inline CTA (desktop) */}
+      <div className="mt-8 hidden md:block">{cta}</div>
+
+      {/* Fixed CTA (mobile) */}
+      <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 px-4 pb-4 md:hidden">
+        {cta}
       </div>
     </div>
   );
@@ -230,7 +235,7 @@ function Row({ label, value, bold }: { label: string; value: string; bold?: bool
   return (
     <div className="flex items-center justify-between">
       <span className="text-sm text-white/55">{label}</span>
-      <span className={`text-sm ${bold ? "text-lg font-bold" : "font-medium"}`}>{value}</span>
+      <span className={`${bold ? "text-lg font-semibold" : "text-sm font-medium"}`}>{value}</span>
     </div>
   );
 }

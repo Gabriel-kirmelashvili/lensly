@@ -22,79 +22,25 @@ body {
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-color: #05060a;
-  color: #f5f6fa;
+  background-color: #0a0a0b;
+  color: #ededeb;
   overflow-x: hidden;
 }
 
-/* Ambient animated aurora background */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% -10%, #131a2e 0%, #08090f 55%, #05060a 100%);
-}
-
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  width: 60vh;
-  height: 60vh;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
-  animation: drift 18s ease-in-out infinite alternate;
-}
-
-.aurora::before {
-  top: -10%;
-  left: -10%;
-  background: radial-gradient(circle, #7c5cff 0%, transparent 70%);
-}
-
-.aurora::after {
-  bottom: -15%;
-  right: -10%;
-  background: radial-gradient(circle, #2ad0ca 0%, transparent 70%);
-  animation-delay: -6s;
-}
-
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(6vw, 4vh, 0) scale(1.2);
-  }
-}
-
-/* Liquid glass surface */
+/* Minimalist flat surfaces — hairline border, no blur (fast + editorial) */
 .glass {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .glass-strong {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.06) 100%
-  );
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hairline divider helper */
+.hairline {
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -108,7 +54,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -117,7 +63,7 @@ body {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes pop {
@@ -126,7 +72,7 @@ body {
     opacity: 0;
   }
   60% {
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
   100% {
     transform: scale(1);
@@ -138,8 +84,16 @@ body {
 }
 
 .active-press {
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 .active-press:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pop {
+    animation: none;
+  }
 }

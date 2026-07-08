@@ -4,18 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#05060a",
+        ink: "#0a0a0b",
+        surface: "#141416",
         accent: {
-          DEFAULT: "#7c5cff",
-          soft: "#9b83ff",
+          DEFAULT: "#f2f1ee",
+          soft: "#c9c6be",
         },
-        teal: "#2ad0ca",
+        teal: "#b7b4ab",
       },
       borderRadius: {
-        "4xl": "2rem",
+        "4xl": "1.75rem",
       },
       fontSize: {
         "2xs": "0.65rem",
+      },
+      maxWidth: {
+        content: "72rem",
+      },
+      letterSpacing: {
+        widest2: "0.22em",
       },
     },
   },
