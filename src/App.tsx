@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Outlet,
@@ -33,7 +33,7 @@ function TabLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="aurora" />
       <div
         id="scroll-area"
@@ -51,6 +51,6 @@ export default function App() {
           <Route path="/book/:id" element={<Booking />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
